@@ -1,0 +1,45 @@
+body{background:#fff9ed;color:#173934}
+#garland{height:32px;overflow:hidden;display:flex;justify-content:center;pointer-events:none}
+#garland svg{position:static;width:180px;flex:none;height:36px}
+#homeBtn{display:flex;align-items:center;gap:5px;font-size:19px}
+#homeBtn svg{position:static;width:30px;height:30px;flex:none}
+#flakes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+#flakes i{border:0;border-radius:0;position:absolute;top:-25px;background:transparent;color:white;opacity:.83;text-shadow:0 0 2px #82afca;animation:snow linear infinite;line-height:1}
+@keyframes snow{0%{transform:translate(-9px,0)}45%{transform:translate(20px,51vh) rotate(120deg)}100%{transform:translate(-18px,110vh) rotate(300deg)}}
+article,.accountHead{background:linear-gradient(115deg,#9b1936,#cf3546);color:white;border-color:#69243a;box-shadow:0 4px #69243a}
+article svg{color:#282447}
+article i{border-color:#5c2634}
+#talkBtn,#visit,#check,#goOn,#submitWord,dialog #next{background:#166249;color:#fff;border-color:#133a32}
+#menu button:nth-child(1),#menu button:nth-child(5),#profileBtn,#libraryBtn{background:#fce0df}
+#menu button:nth-child(3),#menu button:nth-child(6){background:#ffe7b5}
+#menu button:nth-child(2),#menu button:nth-child(4){background:#cef0df}
+#cards span:first-child{background:#af2541}
+#cards span:first-child:after{content:'❄';position:absolute;top:3px;left:6px;color:white}
+dialog{border-color:#166249}
+dialog::before{content:'❄   ✦   ❄';color:#ae2135}
+#petOptions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#petOptions button{padding:6px 0;font-size:clamp(10px,2.95vw,14px)}
+#petOptions button[aria-pressed=true]{background:#ceefdf}
+#evo{border-radius:18px;background:#ebf4eb;border:1px solid #a6d4c9;margin:18px 0 6px;padding:13px;text-align:center}
+#evo summary{font-weight:800;cursor:pointer}
+#evo #previewArt{display:flex;justify-content:center;align-items:center;height:170px;margin:8px auto;width:210px;max-width:100%}
+#growthSlider{padding:0;accent-color:#ad2038;cursor:pointer;height:36px;display:block}
+#evo small{font-size:12px;letter-spacing:0}
+#buddy{width:min(var(--size),62dvh)}
+#buddy.transformed{animation:evolve .9s ease-out}
+@keyframes evolve{0%,65%{filter:drop-shadow(0 0 22px #ffd260) brightness(1.8)}100%{filter:none}}
+#zoo.haunted #nameplate,#zoo.haunted #topTools button,#zoo.haunted #motionBtn{background:#221e33;color:#e7efc5;border-color:#8fa679}
+#zoo.haunted #feedPet{background:#c4ef82;color:#292139}
+.undeadEye{filter:drop-shadow(0 0 4px #ff4343);animation:haunt 2s ease-in-out infinite alternate}
+@keyframes haunt{to{opacity:.57}}
+.visiting #garland{position:fixed;top:0;left:0;width:100%;z-index:6;height:18px}
+.visiting #topTools{top:calc(21px + env(safe-area-inset-top))}
+.visiting #flakes{opacity:.61}
+@media(max-width:368px){#homeBtn{font-size:16px}#homeBtn svg{width:21px}#profileBtn,#petLink{padding-inline:8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){#flakes{display:none}}
+#backup{margin-top:16px;padding:14px;background:#e0eee8;border-radius:14px;font-size:15px}
+#backup summary{cursor:pointer;font-weight:bold}
+#backup textarea,#backup button{width:100%;padding:12px;border:1px solid #173934;border-radius:12px;background:white;color:#173934;font-size:16px}
+#backup textarea{margin:10px 0}
+#backup p{line-height:1.4}
+#backup #restoreSave{background:#166249;color:white}

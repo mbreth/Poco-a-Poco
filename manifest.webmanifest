@@ -1,0 +1,14 @@
+{
+ "name":"Poco a Poco",
+ "short_name":"Poco a Poco",
+ "description":"Practice Spanish and grow your pet.",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#fffaed",
+ "theme_color":"#fffaed",
+ "icons":[
+ {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+ {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+ ]
+}

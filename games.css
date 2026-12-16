@@ -1,0 +1,195 @@
+[hidden]{display:none!important}
+header{padding:12px 0}select{max-width:50%;min-height:42px}
+nav,#modes,#actions{display:flex;gap:6px}
+nav,#modes{background:#ede6d8;border-radius:16px;padding:4px;margin-bottom:14px}
+nav button,#modes button,#actions button{flex:1;border:0;border-radius:13px;background:transparent;padding:11px 3px;font-size:15px}
+button[aria-pressed=true]{background:#282447;color:white}
+main:not(#original){margin:22px 0 30px}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;perspective:900px}
+#cards button{position:relative;transform-style:preserve-3d;transition:transform .25s;height:clamp(68px,12svh,115px);padding:0;border:none;background:none;font-size:clamp(13px,3.9vw,18px)}
+#cards span{display:grid;place-items:center;position:absolute;inset:0;background:#c9b7fa;border:2px solid #282447;border-radius:15px;box-shadow:0 3px #282447;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+#cards svg{position:static;width:auto;height:92%;max-width:94%}
+#cards span+span{transform:rotateY(180deg);background:white;overflow-wrap:anywhere;padding:2px}
+#cards .up{transform:rotateY(180deg)}
+#cards .found{opacity:1;-webkit-text-fill-color:#195144;color:#195144}
+#cards .found span+span{background:#aff0cc}
+#memo,#feedback{margin:17px 0;font-weight:600;font-size:15px;line-height:1.45}
+#promptText{font-size:21px;line-height:1.25;margin:15px 0}
+#answer,#bank{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;align-content:center}
+#answer{padding:10px 5px;background:white;border-radius:16px;border:2px dashed #9589b0;min-height:76px;margin-bottom:17px}
+#answer:empty:before{content:'Tap the Spanish words in order';font-size:14px;color:#706888}
+#sentence .tile{padding:9px 10px;border:1.7px solid;border-radius:11px;box-shadow:0 2px;background:#eae4ff;font-size:16px}
+#answer .tile{background:#ffdb83}#bank .tile:disabled{visibility:hidden}
+#actions button{background:white;border:2px solid;min-height:46px}
+#actions #check{background:#ffc557;flex:1.5}
+#actions button:disabled{opacity:.5}
+#review{max-height:47svh;overflow:auto}
+@media(max-height:740px){article{padding:10px 13px}header{padding:6px 0}nav{margin-bottom:9px}label{margin:15px 0 8px}section button{margin-bottom:10px;height:7.9svh;min-height:44px}main:not(#original){margin-top:15px}#cards button{height:11svh}}
+@media(prefers-reduced-motion:reduce){#cards button{transition:none}}
+#modes button[aria-pressed=true]{background:#282447;color:white} #bank .tile:disabled{display:none} #sentence .tile{min-height:42px} #cards button{font-size:clamp(12px,3.65vw,17px)}
+body{padding-bottom:env(safe-area-inset-bottom);font-family:ui-rounded,"Avenir Next",system-ui,sans-serif}
+button,select,input{-webkit-tap-highlight-color:transparent}
+header button{background:none;border:0;font:inherit;letter-spacing:inherit;padding:8px 0}
+#libraryBtn{font-size:14px;letter-spacing:0;background:#ede6fc;border-radius:24px;padding:11px 16px;font-weight:750}
+#filters,.line{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#filters{margin:0 0 14px}
+select{flex:1;min-width:0;max-width:100%;width:0;border:1.5px solid #dad3c5;border-radius:14px;background:#fff;font-size:16px}
+.line h2{margin:0;font-size:21px;letter-spacing:-.7px}
+#daily,#dailyNote{font-size:13px;font-weight:600;color:#655f74}
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 20px}
+#menu button,#options button,#goOn,#submitWord{background:white;border:2px solid;border-radius:18px;box-shadow:0 3px #282447;padding:14px}
+#menu button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-width:0}
+#menu button:nth-child(1),#menu button:nth-child(6){background:#e6ddff}
+#menu button:nth-child(2),#menu button:nth-child(4){background:#c8f2df}
+#menu button:nth-child(3),#menu button:nth-child(5){background:#ffe2c9}
+#menu svg{position:static;width:29px;margin-bottom:6px}
+#menu b{font-size:18px;letter-spacing:-.5px}
+#menu span{font-size:13px;font-weight:550}
+#menu button:active,#options button:active{box-shadow:none}
+#backMenu{background:white;margin-top:10px}
+#options{display:grid;gap:12px}
+#options button{font-size:18px;padding:12px}
+#options button:disabled{opacity:1;color:inherit;-webkit-text-fill-color:currentColor}
+#options .rightChoice{background:#aff0cc}
+#options .wrongChoice{background:#ffb8b0}
+#question{font-size:26px;margin:10px 0 16px}
+#speak{background:#e6ddff;border:0;padding:13px 22px;border-radius:22px;margin-bottom:16px}
+#drill p{line-height:1.35;font-weight:650}
+#goOn,#submitWord{background:#ffc557;width:100%}
+input{font:inherit;color:inherit;font-size:18px;border:2px solid;border-radius:14px;padding:14px;width:100%}
+#accents{display:flex;gap:4px;margin:10px 0 20px}
+#accents button{border:0;background:#e6ddff;flex:1;min-height:44px;border-radius:10px;font-size:18px}
+#listing{margin-top:14px}
+#listing button{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid #ded9d0;gap:9px;padding:14px 4px;text-align:left;font-weight:500}
+#listing b{color:#5c4296}
+#listing span:last-child{font-size:13px}
+#bar:empty{display:none}
+#cards span+span{font-size:clamp(12px,3.55vw,17px);line-height:1.1}
+@media(max-height:750px),(max-width:360px){#menu button{padding:9px}#menu svg{width:23px;margin-bottom:1px}#menu b{font-size:16px}#menu span{font-size:12px}#menu{gap:11px}header{padding:5px 0}}
+section button{overflow-wrap:anywhere;line-height:1.1;padding:2px}
+#petLink{font-size:14px;background:#c8f2df;border-radius:24px;padding:11px 13px;font-weight:750;letter-spacing:0}
+#libraryBtn{margin-left:auto;margin-right:6px;padding-inline:12px}
+#petProgress{font-size:13px;margin:0 auto 11px;font-weight:700;color:#50605f}
+#snack{position:fixed;top:8px;left:50%;transform:translateX(-50%);text-align:center;z-index:10;pointer-events:none;border:2px solid;border-radius:16px;padding:12px;background:#b1efcc;font-weight:750;width:max-content;max-width:98vw}
+#talkBtn,#feedPet,#practiceBtn,#chatNext,#answers button{border:2px solid #282447;box-shadow:0 3px #282447;background:#ffc557;border-radius:16px;min-height:48px;padding:12px;width:100%}
+#talkBtn{background:#fff4cc;display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+#talkBtn span{font-size:13px;font-weight:600}
+#bubble{background:#eae4ff;border-radius:20px 20px 20px 3px;display:flex;align-items:center;padding:14px;text-align:left;justify-content:space-between;gap:8px}
+#npc{margin:0;line-height:1.4;font-weight:700;font-size:18px}
+#listenLine{border:0;background:#fff;border-radius:50%;min-width:44px;height:44px}
+#mission,#chatTip,#petMessage{font-weight:650;line-height:1.4}
+#answers{display:grid;gap:12px}
+#answers button{background:white;font-weight:600;text-align:left}
+#answers button:disabled,#feedPet:disabled{color:#544e68;-webkit-text-fill-color:currentColor;opacity:1;background:#ede9e6;box-shadow:none;border-color:#d3cac2}
+#answers .chosenReply:disabled{background:#b1efcc;color:#174330;border-color:#174330}
+#habitatBox{position:relative;overflow:hidden;aspect-ratio:390/245;border:2px solid;border-radius:22px;box-shadow:0 4px #282447}
+#zoo svg{position:static;display:block;width:100%}
+.walker{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);animation:roam 10s ease-in-out infinite}
+.critter{animation:breathe 3s ease-in-out infinite;transform-origin:50% 95%}
+.animal0{bottom:26%;animation:swim 12s ease-in-out infinite}
+.animal2{animation:swing 6s ease-in-out infinite;bottom:21%;transform-origin:50% -30%}
+.animal3 .critter{animation:hop 3.4s ease-in-out infinite}
+.wiggle{transform-box:fill-box;transform-origin:center;animation:wiggle 2s ease-in-out infinite}
+.bubbles{animation:rise 5s linear infinite}
+.heart{position:absolute;left:45%;top:38%;color:#e84465;font-size:42px;animation:rise 1.6s ease-out forwards}
+@keyframes rise{from{transform:translateY(25px);opacity:1}to{transform:translateY(-90px);opacity:0}}
+@keyframes wiggle{50%{transform:rotate(10deg)}}
+@keyframes breathe{50%{transform:scale(1.04,.96)}}
+@keyframes roam{0%,100%{left:37%}50%{left:63%}}
+@keyframes swing{0%,100%{transform:translateX(-50%) rotate(-12deg)}50%{transform:translateX(-50%) rotate(12deg)}}
+@keyframes swim{0%,100%{left:34%;transform:translateX(-50%)}45%{left:66%;transform:translate(-50%,-18%)}50%{left:66%;transform:translate(-50%,-18%) scaleX(-1)}95%{left:34%;transform:translateX(-50%) scaleX(-1)}}
+@keyframes hop{25%,45%,65%{transform:translateY(0)}35%,55%{transform:translateY(-22%)}}
+#petTitle{margin:17px auto 3px;font-size:21px}
+#petOptions{display:flex;gap:7px;margin:14px 0}
+#petOptions button{flex:1;border:2px solid transparent;background:#eee8fd;border-radius:14px;padding:6px 2px;font-size:13px}
+#petOptions button[aria-pressed=true]{background:#ffe0a5;color:#282447;border-color:currentColor}
+#petPlace,.petFine,#zoo .line{font-size:13px;color:#615d76;font-weight:600;line-height:1.5}
+#growth{width:100%;height:20px;accent-color:#288970;margin:4px 0 12px}
+#practiceBtn{background:#c8f2df}
+#petMessage{font-size:15px}
+@media(prefers-reduced-motion:reduce){#zoo:not(.moving) *{animation:none}.heart{display:none}}
+@media(max-width:370px){header{font-size:17px}#talkBtn span{font-size:11px}#libraryBtn,#petLink{font-size:12px;padding:9px}}
+@media(max-width:345px){#talkBtn span{display:none}#petOptions button{font-size:11px}#petLink{max-width:94px}}
+#chatNext{margin-bottom:10px}
+header{padding-top:max(9px,env(safe-area-inset-top))}
+#profileBtn,#topTools button,#visit{font-size:14px;font-weight:750;background:#ede6ff;border-radius:25px;letter-spacing:0;padding:12px;border:none}
+#profileBtn{margin-left:auto;margin-right:6px}
+#libraryBtn{margin:0;font-size:13px}
+#daily{font-size:12px}
+#profilePage{text-align:left;margin-top:5px}
+.accountHead{background:#ffce69;border:2px solid;border-radius:20px;box-shadow:0 3px;padding:17px}
+.accountHead p{margin:4px 0;font-size:14px}
+.accountHead h1{margin-bottom:0}
+#metrics{display:flex;gap:7px;margin:18px 0 24px}
+#metrics div{flex:1;text-align:center;border-radius:15px;background:#e7dfff;padding:12px 2px;font-size:12px;font-weight:600}
+#metrics div:nth-child(2){background:#c8f2df}
+#metrics div:last-child{background:#ffe3bd}
+#metrics b{display:block;font-size:24px}
+#profilePage svg{position:static;width:100%;display:block}
+.profileCard{padding:15px;border:2px solid;border-radius:18px;background:white;box-shadow:0 3px}
+.profileCard #petTitle{margin:0}
+#profilePage .profileCard .line{margin-top:15px;font-size:13px}
+#visit{background:#ffc557;width:100%;font-size:16px}
+#profilePage p:not(.accountHead p){text-align:center}
+body.visiting{overflow:hidden}
+.visiting header{display:none}
+#zoo:not([hidden]){margin:0;position:fixed;inset:0;z-index:5;overflow:hidden;background:#99e1e0}
+#zoo #habitatBox{position:absolute;inset:0;aspect-ratio:auto;border:none;border-radius:0;box-shadow:none}
+#zoo #habitatBox>svg{position:absolute;inset:0;width:100%;height:100%}
+#buddy,#love,#treat{position:absolute;left:0;top:0;will-change:transform}
+#buddy{width:min(var(--size),44dvh);transition:width .8s}
+#love,#treat{font-size:34px;color:#ec4862;text-shadow:0 2px 0 white}
+#treat{color:#ee8543}
+#topTools{position:absolute;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));display:flex;gap:8px;justify-content:center}
+#topTools button,#nameplate,#petNote{background:#fffaf0f5;border:2px solid;box-shadow:0 3px #282447}
+#topTools button{min-height:45px;white-space:nowrap}
+#topTools #feedPet{flex:1;max-width:180px;background:#ffcb60;line-height:1;font-size:16px}
+#nameplate,#petNote{position:absolute;left:50%;transform:translateX(-50%);border-radius:20px;padding:12px;width:max-content;max-width:91vw}
+#petNote{top:calc(75px + env(safe-area-inset-top));font-size:14px;font-weight:700}
+#petNote:empty{display:none}
+#nameplate{bottom:calc(20px + env(safe-area-inset-bottom));padding:12px 22px}
+#nameplate strong{display:block;font-size:18px}
+#petStatus{font-size:13px}
+.foam{position:absolute;bottom:-24px;border:1.5px solid #e0feffb0;background:#edffff25;box-shadow:inset 2px 2px 1px #fff8;border-radius:50%;aspect-ratio:1;animation:foamUp linear infinite}
+@keyframes foamUp{0%{transform:translate(0,0)}40%{transform:translate(-14px,-46dvh)}70%{transform:translate(13px,-78dvh)}100%{transform:translate(0,-112dvh)}}
+.kelp,.rays,.flutter{transform-box:fill-box;transform-origin:center bottom;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-5deg)}to{transform:skewX(6deg)}}
+.clouds{animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(90px)}}
+.shoal{animation:across 23s linear infinite}
+@keyframes across{from{transform:translateX(-165px)}to{transform:translateX(410px)}}
+.tumble{animation:tumbling 12s linear infinite}
+@keyframes tumbling{0%{transform:translate(-30px,610px)}25%{transform:translate(85px,585px)}50%{transform:translate(200px,612px)}75%{transform:translate(315px,578px)}100%{transform:translate(430px,606px)}}
+.roll{animation:rightRoll 3s linear infinite}
+@keyframes rightRoll{to{transform:rotate(360deg)}}
+.sparkle{animation:blink 2.4s ease-in-out infinite alternate}
+.sparkle:nth-child(odd){animation-delay:-1.9s}
+@keyframes blink{from{opacity:.1}to{opacity:1}}
+.butter{animation:fly 9s ease-in-out infinite alternate}
+@keyframes fly{0%{transform:translate(55px,353px)}50%{transform:translate(210px,290px)}100%{transform:translate(340px,381px)}}
+.flutter{animation:beat .25s infinite alternate}
+@keyframes beat{to{transform:scaleX(.28)}}
+@media(max-height:490px){#nameplate{bottom:8px;padding:6px 16px}#nameplate strong{display:inline;font-size:14px;margin-right:8px}#topTools{top:6px}}
+@media(prefers-reduced-motion:reduce){#zoo:not(.moving) *{animation:none!important;transition:none!important}}
+#motionBtn{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(102px + env(safe-area-inset-bottom));font-size:13px;background:#fffaf0eb;border:1.5px solid;border-radius:25px;padding:11px;min-height:42px}
+#buddy{cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#buddy svg{overflow:visible;pointer-events:none}
+#buddy:focus-visible{outline:3px dashed white;border-radius:50%}
+#love,#treat,.petPop,#rig,.foam{pointer-events:none}
+.petPop{position:absolute;left:0;top:0;will-change:transform,opacity;font-size:24px;color:#fff6a5;text-shadow:0 2px 2px #91424455}
+.petPop.air{border-radius:50%;border:2px solid #e3ffff;background:radial-gradient(circle at 27% 23%,white 0 8%,transparent 12%),#bbfaff44;box-shadow:inset 0 -4px 6px #fff8,0 2px 6px #0c79b679}
+.petPop.love{color:#ff6388;text-shadow:0 2px white}
+#zoo:not(.moving) *{animation-play-state:paused!important}
+#zoo.moving .foam{animation-duration:6s}
+#buddy .wiggle{transform-origin:75% 50%;animation:tailBeat .48s ease-in-out infinite alternate}
+@keyframes tailBeat{from{transform:scaleX(.75) rotate(-12deg)}to{transform:scaleX(1.09) rotate(14deg)}}
+#zoo .kelp{animation-duration:2.3s}
+#zoo .rays{animation-duration:3.8s}
+#zoo .clouds{animation-duration:11s}
+#zoo .sparkle{animation-duration:1.3s}
+#zoo .butter{animation-duration:5s}
+#zoo .tumble{animation-duration:7s}
+#zoo .shoal{animation-duration:15s}
+.leafDrift{animation:driftDown 7s linear infinite}
+@keyframes driftDown{0%{transform:translate(0,-40px) rotate(0deg)}50%{transform:translate(52px,360px) rotate(155deg)}100%{transform:translate(-10px,810px) rotate(320deg)}}
+@media(max-height:490px){#motionBtn{bottom:9px;right:10px}#nameplate{left:10px;transform:none}}

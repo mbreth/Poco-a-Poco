@@ -1,0 +1,93 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fffaed"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Poco a Poco">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Poco a Poco</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:490px;padding:0 18px;background:#fffaed;color:#282447;font:16px system-ui;text-align:center}header,section,footer{display:flex;align-items:center;justify-content:space-between}header{padding:19px 0;font-weight:900;font-size:21px;letter-spacing:-1px}button,select{font:inherit;color:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}select,#hint{border:2px solid;background:#fffefa;border-radius:30px;padding:9px 12px;font-size:14px}article{background:#ffc557;border:2px solid;border-radius:23px;position:relative;overflow:hidden;text-align:left;padding:17px;box-shadow:0 4px}small,label{font-size:12px;font-weight:850;letter-spacing:1.5px}h1{font-size:clamp(21px,6vw,30px);letter-spacing:-1px;margin:4px 0 11px}svg{position:absolute;width:31%;right:0;bottom:-5px}#bar{display:flex;gap:4px;width:60%}i{height:10px;border:1.7px solid;border-radius:5px;background:#fff3cc;flex:1}section{gap:14px}section div{flex:1;min-width:0}label{display:block;margin:25px 0 12px}section button{width:100%;display:block;border:2px solid #282447;border-radius:15px;box-shadow:0 4px #282447;margin-bottom:14px;height:clamp(48px,8.6svh,76px);font-size:clamp(16px,4.6vw,21px);background:#fff;transition:background .15s}#right button{background:#eae4ff}button:active{transform:translateY(3px);box-shadow:none}.chosen{background:#ffc557!important}.bad{background:#ff9c91!important}.done{background:#aff0cc!important;opacity:1;color:#195144;-webkit-text-fill-color:#195144;box-shadow:0 2px #282447}footer{margin:7px 0 20px;font-size:14px;font-weight:650;gap:8px}#hint{white-space:nowrap;background:#ffc557}dialog{width:min(90%,390px);border:3px solid;border-radius:24px;background:#fffaed;color:inherit}dialog::backdrop{background:#282447aa}dialog button{background:#ffc557;border:2px solid;border-radius:14px;padding:14px;width:100%}p{line-height:1.8}@media(max-height:650px){header{padding:9px 0}article{padding:10px}label{margin:15px 0 8px}section button{margin-bottom:10px}}
+</style><link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="holiday.css?v=10"><div id="garland" aria-hidden="true"></div><div id="flakes" aria-hidden="true"></div><header><button id="homeBtn" aria-label="Game menu">Poco a Poco</button><button id="profileBtn">Account</button><button id="petLink">My pet</button></header>
+<div id="petProgress"></div><div id="snack" role="status" hidden>¡Muy bien! You earned a meal ♥</div><div id="filters"><select id="scene" aria-label="Conversation setting" hidden><option>Restaurant</option><option>Hotel</option><option>Market</option></select><select aria-label="Word category" id=topic></select><select id="level" aria-label="Difficulty"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+<article><small id=count></small><h1>Match the pairs</h1><div id=bar></div>
+<svg viewBox="0 0 130 135" fill="#282447"><g stroke="#282447" stroke-width="3" stroke-linecap="round"><path fill="#54c99c" d="M44 140V102Q9 100 9 67C9 50 28 50 28 67Q28 80 44 80V50C44 9 99 9 99 50V65Q110 65 110 51C110 39 127 39 127 51Q127 84 99 86V140Z"/><path fill="#ff805d" d="M69 25C45 24 53 5 66 15C69 -1 85 4 78 17C94 11 94 30 69 25Z"/><path d="M65 65Q72 76 79 65M20 17v18m-8-9h16M109 12v10m-5-5h10" fill="none"/></g><circle cx="57" cy="56" r="4"/><circle cx="86" cy="56" r="4"/><path fill="#ff805d" d="M45 94L99 109V123L45 108Z"/><ellipse cx="54" cy="66" rx="6" ry="3" fill="#ffa993"/><ellipse cx="90" cy="66" rx="6" ry="3" fill="#ffa993"/></svg></article>
+<main id="lobby" hidden>
+<div class="line"><h2>Choose a game</h2><button id="libraryBtn">Word list · <span id="daily"></span></button></div>
+<button id="talkBtn">Conversations <span>Practice real replies →</span></button><div id="menu"></div><p id="dailyNote"></p></main>
+<main id="lex" hidden><input type="search" id="searchWords" placeholder="Search English or Spanish" aria-label="Search English or Spanish"><div id="listing"></div></main>
+<main id="drill" hidden><small id="instruction"></small><h2 id="question"></h2>
+<button id="speak">▶ Hear word</button><div id="options"></div>
+<form id="spell"><input id="guess" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="es" aria-label="Spanish answer" placeholder="Type in Spanish" required><div id="accents"></div><button id="submitWord">Check answer</button></form>
+<p id="response" role="status"></p><button id="goOn">Continue →</button></main>
+<main id="original"><section><div id=left></div><div id=right></div></section>
+<footer><span id=msg role=status></span><button id=hint>✦ Hint</button></footer></main>
+<main id="sentence" hidden>
+<div id="modes"><button>Learn</button><button>Test</button></div>
+<h2 id="promptText"></h2><div id="answer" lang="es"></div>
+<div id="bank" lang="es"></div>
+<div id="feedback" role="status"></div>
+<div id="actions"><button id="undo">Undo</button><button id="helpTile">Hint</button><button id="check">Check</button></div>
+</main>
+<main id="memory" hidden><div id="cards"></div><div id="memo" role="status"></div></main>
+<main id="chat" hidden><div id="bubble"><p id="npc" lang="es"></p><button id="listenLine" aria-label="Hear Spanish prompt">▶</button></div><p id="mission"></p><div id="answers"></div><p role="status" id="chatTip"></p><button id="chatNext">Continue →</button></main>
+<main id="zoo" hidden>
+<div id="habitatBox"></div>
+<div id="topTools"><button id="exitPet">‹ Games</button><button id="feedPet"></button><button id="petAccount">Account</button></div>
+<div id="petNote" role="status"></div>
+<button id="motionBtn" type="button"></button><div id="nameplate"><strong id="petName"></strong><span id="petStatus"></span></div>
+</main>
+<main id="profilePage" hidden>
+<div class="accountHead"><small>MY ACCOUNT</small><h1>¡Hola, amigo!</h1><p>Saved on this device</p></div>
+<div id="metrics"></div>
+<div class="line"><h2>Choose your pet</h2></div>
+
+<div id="petOptions"></div><div class="profileCard"><h2 id="petTitle"></h2><div id="petPlace"></div><div class="line"><span id="needed"></span><span id="fed"></span></div>
+<progress id="growth" aria-label="Meals toward next stage"></progress>
+<button id="visit">Visit pet →</button></div><details id="evo"><summary>Preview all 7 stages</summary><div id="previewArt"></div><b id="previewLabel"></b><input type="range" id="growthSlider" aria-label="Preview growth stage" min="0" max="6" value="6"><div class="line"><small>Baby</small><small>Legend</small></div><small>Preview only · No meals spent</small></details><p id="petMessage" role="status"></p>
+<details id="backup"><summary>Move my progress</summary>
+<p>Copy this code on your old device or browser. Paste it into the new app to bring your pet, meals and practice totals with you.</p>
+<button id="copySave">Copy progress</button>
+<textarea id="saveData" aria-label="Progress code" placeholder="Paste progress code here" spellcheck="false" autocapitalize="off" rows="3"></textarea>
+<button id="restoreSave">Review and restore</button>
+<p id="saveStatus" role="status"></p></details>
+<p class="petFine">Switch pets anytime. They share your progress and never shrink.</p></main>
+<dialog id=win><h2>¡Muy bien!</h2><strong id=stats></strong><p id=review></p><button id=next>Next round →</button><button id="backMenu">Game menu</button></dialog>
+<script>
+const groups=[
+'house casa,friend amigo,dog perro,cat gato,sun sol,moon luna,book libro,key llave,table mesa,chair silla,door puerta,window ventana,day día,night noche,today hoy,tomorrow mañana,always siempre,together juntos,still todavía,although aunque',
+'water agua,bread pan,milk leche,coffee café,cheese queso,egg huevo,rice arroz,chicken pollo,fish pescado,salt sal,apple manzana,grapes uvas,soup sopa,dinner cena,breakfast desayuno,meat carne,sugar azúcar,beans frijoles,onion cebolla,butter mantequilla',
+'eat comer,drink beber,learn aprender,go ir,sleep dormir,cook cocinar,want querer,speak hablar,write escribir,read leer,live vivir,walk caminar,run correr,work trabajar,open abrir,close cerrar,listen escuchar,buy comprar,need necesitar,help ayudar',
+'street calle,airport aeropuerto,beach playa,train tren,bus autobús,city ciudad,store tienda,bathroom baño,exit salida,entrance entrada,trip viaje,suitcase maleta,passport pasaporte,map mapa,car carro,money dinero,right derecha,left izquierda,near cerca,far lejos',
+'hammer martillo,screw tornillo,nut tuerca,washer arandela,drill taladro,steel acero,copper cobre,wire alambre,machine máquina,tool herramienta,part pieza,workshop taller,gloves guantes,boots botas,hole agujero,plate placa,cut cortar,measure medir,width ancho,length largo'
+].map(g=>g.split(',').map(x=>x.split(' ')))
+function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let deck=[],pairs,round=0,score,miss,hints,selected,busy,timer
+function progress(){count.textContent='ROUND '+round+'  ·  '+score+'/5';bar.innerHTML='<i style="background:#54c99c"></i>'.repeat(score)+'<i></i>'.repeat(5-score)}
+function start(){
+clearTimeout(timer);busy=false;selected=null;score=miss=hints=0;round++;progress()
+if(deck.length<5)refill(5)
+pairs=deck.splice(0,5)
+msg.textContent='Tap one word from each side.'
+;[left,right].forEach((col,k)=>{
+col.innerHTML='<label>'+['ENGLISH','ESPAÑOL'][k]+'</label>'
+let order=[0,1,2,3,4];if(k)while(order.some((n,i)=>n===i))shuffle(order)
+order.forEach(n=>{let b=document.createElement('button');b.lang=k?'es':'en';b.textContent=pairs[n][k];if(b.textContent.length>11)b.style.fontSize="clamp(13px,3.6vw,17px)";b.dataset.n=n;b.onclick=()=>pick(b);col.append(b)})
+})}
+function pick(b){
+if(busy)return
+let a=selected
+if(a)a.className=''
+selected=null
+if(a===b)return
+if(!a||a.parentNode===b.parentNode){selected=b;b.className='chosen';msg.textContent='Find its translation.';return}
+if(a.dataset.n!==b.dataset.n){miss++;busy=true;a.className=b.className='bad';msg.textContent='Keep going · Otra vez';timer=setTimeout(()=>{a.className=b.className='';busy=false},620);return}
+a.disabled=b.disabled=true;a.className=b.className='done';score++;earn();progress();msg.textContent=pairs[b.dataset.n].join(' = ')
+if(score===5){busy=true;stats.textContent='Retries '+miss+' · Hints '+hints;review.innerHTML=pairs.map(p=>p.join(' — ')).join('<br>');timer=setTimeout(()=>win.showModal(),430)}
+}
+hint.onclick=()=>{if(busy)return;hints++;let b=selected||left.querySelector('button:enabled');if(!selected)pick(b);msg.textContent=pairs[b.dataset.n].join(' = ')}
+topic.onchange=()=>{deck=[];round=0;start()}
+next.onclick=()=>win.close()
+
+</script><script src="lessons.js"></script><script src="vocab.js"></script><script src="games.js?v=9"></script><script src="more.js"></script><script src="chat.js"></script><script src="world.js?v=9"></script><script src="evolution.js"></script><script src="pets.js?v=9"></script><script src="holiday.js"></script><script src="transfer.js"></script></html>
